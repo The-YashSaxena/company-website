@@ -237,6 +237,13 @@ section:not(.hero) { max-width: 1120px; margin: 0 auto; padding: clamp(3rem, 7vw
   .work-grid, .form { grid-template-columns: 1fr; }
   .about { grid-template-columns: 1fr; }
 }
+@media (max-width: 380px) {
+  .top { gap: .5rem; }
+  .logo { font-size: .92rem; gap: .45rem; }
+  .logo-mark { width: 28px; height: 28px; }
+  .theme-toggle { width: 34px; height: 34px; }
+  .top nav .nav-cta { padding: .4rem .7rem; font-size: .9rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
