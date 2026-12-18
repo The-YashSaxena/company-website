@@ -1,22 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Request sent | Yash Web Studio</title>
+  <title>Request sent | Nukkad Digital</title>
   <meta name="robots" content="noindex">
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0e1a1d">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/config.js"></script>
   <script src="js/main.js" defer></script>
 </head>
-<body class="thanks-page">
+<body>
   <main class="thanks" id="main">
-    <div class="board board-small">
-      <span class="bolt" aria-hidden="true"></span><span class="bolt" aria-hidden="true"></span>
-      <span class="bolt" aria-hidden="true"></span><span class="bolt" aria-hidden="true"></span>
-      <h1>Request sent.</h1>
-    </div>
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">N</span><span data-company>Nukkad Digital</span></a>
+    <h1 style="margin-top: 2.5rem">Request sent.</h1>
     <p>Thanks for telling me about your business. I'll reply within a day with a few questions and an idea for your sample design.</p>
     <a class="btn" href="/">Back to the homepage</a>
   </main>

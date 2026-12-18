@@ -5,8 +5,8 @@
 
   if (site.name) {
     all('[data-company]').forEach((el) => { el.textContent = site.name; });
-    // Page titles are written with the working name; swap in the real one.
-    document.title = document.title.split('Yash Web Studio').join(site.name);
+    // Page titles are written with the default name; swap in the configured one.
+    document.title = document.title.split('Nukkad Digital').join(site.name);
   }
   if (site.area) all('[data-area]').forEach((el) => { el.textContent = site.area; });
   all('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
@@ -23,19 +23,38 @@
   // Direct contact links appear only once they're set in config.js
   let anyDirect = false;
   const phone = String(site.whatsapp || '').replace(/\D/g, '');
-  if (phone) {
-    const item = document.querySelector('[data-whatsapp]');
-    item.querySelector('a').href = 'https://wa.me/' + phone;
-    item.hidden = false;
+  const whatsapp = document.querySelector('[data-whatsapp]');
+  if (phone && whatsapp) {
+    whatsapp.querySelector('a').href = 'https://wa.me/' + phone;
+    whatsapp.hidden = false;
     anyDirect = true;
   }
-  if (site.email) {
-    const item = document.querySelector('[data-email]');
-    const link = item.querySelector('a');
+  const email = document.querySelector('[data-email]');
+  if (site.email && email) {
+    const link = email.querySelector('a');
     link.href = 'mailto:' + site.email;
     link.textContent = site.email;
-    item.hidden = false;
+    email.hidden = false;
     anyDirect = true;
   }
-  if (anyDirect) document.querySelector('[data-direct]').hidden = false;
+  const direct = document.querySelector('[data-direct]');
+  if (anyDirect && direct) direct.hidden = false;
+
+  // Light/dark toggle. Dark is the default; the choice is remembered.
+  const root = document.documentElement;
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    if (meta) meta.content = theme === 'light' ? '#f6f8f8' : '#0e1a1d';
+    if (toggle) toggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
+  }
+  applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  }
 })();
