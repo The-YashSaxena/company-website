@@ -55,7 +55,7 @@ p { margin: 0 0 .8em; }
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   border-bottom: 1px solid var(--line); backdrop-filter: blur(10px);
 }
-.logo { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; }
+.logo { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; line-height: 1.15; }
 .logo-mark { width: 34px; height: 34px; flex: none; color: var(--text); }
 .logo-mark path { fill: none; stroke-width: 7; stroke-linecap: round; }
 .logo-mark circle { fill: var(--teal); }
