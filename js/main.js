@@ -117,7 +117,13 @@
           formError.textContent = bad.length === 1 ? 'Please fix the highlighted field.' : 'Please fix the ' + bad.length + ' highlighted fields.';
           formError.hidden = false;
         }
-        bad[0].focus();
+        // Bring the first problem into view below the sticky header, label included
+        const header = document.querySelector('.top');
+        const box = bad[0].closest('.field') || bad[0];
+        const top = box.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 16;
+        const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+        bad[0].focus({ preventScroll: true });
         return;
       }
       const button = form.querySelector('button[type="submit"]');
