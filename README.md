@@ -1,4 +1,4 @@
-# Nukkad Digital website
+# Corner Lane Digital website
 
 The website for my web studio: websites for cafes, shops and local businesses, with online stores, social media and automation coming soon.
 
