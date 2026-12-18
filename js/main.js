@@ -6,7 +6,7 @@
   if (site.name) {
     all('[data-company]').forEach((el) => { el.textContent = site.name; });
     // Page titles are written with the default name; swap in the configured one.
-    document.title = document.title.split('Nukkad Digital').join(site.name);
+    document.title = document.title.split('Corner Lane Digital').join(site.name);
   }
   if (site.area) all('[data-area]').forEach((el) => { el.textContent = site.area; });
   all('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
