@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Leads | Corner Lane Digital</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="admin">
+  <header class="top">
+    <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 30V14a4 4 0 0 1 4-4h16" stroke="#f2b544"/><path d="M54 34v16a4 4 0 0 1-4 4H34" stroke="currentColor"/><circle cx="32" cy="32" r="6.5"/></svg><span>Leads</span></a>
+    <nav aria-label="Admin">
+      <button class="theme-toggle" type="button" aria-label="Switch theme" data-theme-toggle>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
+      </button>
+      <button class="btn btn-quiet btn-small" type="button" data-logout hidden>Sign out</button>
+    </nav>
+  </header>
+
+  <main id="main" class="admin-main">
+    <div class="login" data-login hidden aria-labelledby="login-title">
+      <h1 id="login-title">Sign in to see your leads</h1>
+      <form class="form login-form" data-login-form>
+        <div class="field wide">
+          <label for="pw">Password</label>
+          <input id="pw" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn wide" type="submit">Sign in</button>
+        <p class="form-error wide" data-login-error role="alert" hidden></p>
+      </form>
+    </div>
+
+    <div class="board" data-board hidden aria-labelledby="board-title">
+      <div class="board-head">
+        <h1 id="board-title">Leads</h1>
+        <div class="filters" role="tablist" aria-label="Filter by status" data-filters>
+          <button type="button" role="tab" data-filter="all" aria-selected="true">All <span data-count="all"></span></button>
+          <button type="button" role="tab" data-filter="new" aria-selected="false">New <span data-count="new"></span></button>
+          <button type="button" role="tab" data-filter="contacted" aria-selected="false">Contacted <span data-count="contacted"></span></button>
+          <button type="button" role="tab" data-filter="won" aria-selected="false">Won <span data-count="won"></span></button>
+          <button type="button" role="tab" data-filter="lost" aria-selected="false">Lost <span data-count="lost"></span></button>
+        </div>
+      </div>
+      <p class="board-status" data-board-status role="status"></p>
+      <ul class="leads" data-leads></ul>
+    </div>
+  </main>
+
+  <template data-lead-template>
+    <li class="lead-card">
+      <div class="lead-top">
+        <div>
+          <h2 class="lead-business" data-f="business"></h2>
+          <p class="lead-meta"><span data-f="name"></span> · <span data-f="type"></span></p>
+        </div>
+        <time class="lead-time" data-f="time"></time>
+      </div>
+      <p class="lead-contact" data-f="contact"></p>
+      <p class="lead-message" data-f="message"></p>
+      <div class="lead-actions" data-actions></div>
+      <div class="lead-edit">
+        <label>Status
+          <select data-status-select>
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="won">Won</option>
+            <option value="lost">Lost</option>
+          </select>
+        </label>
+        <label class="lead-note">Note
+          <textarea rows="2" maxlength="2000" data-note placeholder="For example: called on Monday, wants a menu page"></textarea>
+        </label>
+        <button class="btn btn-quiet btn-small" type="button" data-save-note>Save note</button>
+        <span class="lead-saved" data-saved role="status"></span>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

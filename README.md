@@ -1,4 +1,4 @@
-# Nukkad Digital website
+# Corner Lane Digital website
 
 The website for my web studio: websites for cafes, shops and local businesses, with online stores, social media and automation coming soon.
 
@@ -25,3 +25,14 @@ python -m http.server 8080
 ```
 
 Then open http://localhost:8080. The form only sends once the site is on Netlify.
+
+## Leads page and backend
+
+Every enquiry is saved by a Netlify Function (`netlify/functions/submission-created.mjs`) into Netlify Blobs. You can see and manage enquiries at `/admin.html`, which needs a password.
+
+One-time setup in Netlify:
+
+1. **Project configuration → Environment variables:** add `ADMIN_PASSWORD` with a password of at least 8 characters. Changing it later signs everyone out.
+2. **Project configuration → Notifications → Emails and webhooks → Form submission notifications:** add an email notification for the `enquiry` form so you get an email for each new lead.
+
+The build copies only the website files into `dist/`, so the backend code is never published as public files. To try the backend locally, run `netlify dev`.

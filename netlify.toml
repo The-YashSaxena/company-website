@@ -1,2 +1,18 @@
 [build]
-  publish = "."
+  # Copies only the website files into dist, so the backend code and
+  # node_modules are never published as public files.
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Keep the private leads page out of search engines and other sites' frames
+[[headers]]
+  for = "/admin*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"

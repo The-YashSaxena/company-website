@@ -1,0 +1,12 @@
+{
+  "name": "company-website",
+  "private": true,
+  "type": "module",
+  "description": "Static site plus a small Netlify Functions backend for leads.",
+  "scripts": {
+    "build": "rm -rf dist && mkdir dist && cp -r *.html *.svg robots.txt css js images dist/"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.14"
+  }
+}
