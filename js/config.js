@@ -11,6 +11,7 @@ window.SITE = {
     websites: "available",
     stores: "soon",
     social: "soon",
-    automation: "soon"
+    automation: "soon",
+    photoshoot: "soon"
   }
 };

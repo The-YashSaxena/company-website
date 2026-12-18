@@ -136,7 +136,7 @@ section:not(.hero) { max-width: 1120px; margin: 0 auto; padding: clamp(3rem, 7vw
 .ticks li::before { content: ""; position: absolute; left: 0; top: .82rem; width: .9rem; height: .48rem; border: solid var(--teal); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
 
 /* Coming soon services, highlighted */
-.service-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+.service-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem; }
 .service-list .service {
   position: relative; padding: 1.4rem; border-radius: 14px;
   background: linear-gradient(160deg, color-mix(in srgb, var(--soon) 10%, var(--surface)), var(--surface) 60%);
