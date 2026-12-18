@@ -198,22 +198,42 @@
           <li data-email hidden><a href="#">Email</a></li>
         </ul>
       </div>
-      <form class="form" name="enquiry" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website">
+      <form class="form" name="enquiry" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company-website" novalidate>
         <input type="hidden" name="form-name" value="enquiry">
         <p class="hp"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
-        <label>Your name<input name="name" autocomplete="name" required></label>
-        <label>Business name<input name="business" required></label>
-        <label>Type of business
-          <select name="type">
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required minlength="2" maxlength="60" aria-describedby="f-name-err">
+          <p class="field-error" id="f-name-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-business">Business name</label>
+          <input id="f-business" name="business" autocomplete="organization" required minlength="2" maxlength="80" aria-describedby="f-business-err">
+          <p class="field-error" id="f-business-err" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-type">Type of business</label>
+          <select id="f-type" name="type">
             <option>Cafe or restaurant</option>
             <option>Shop or store</option>
             <option>Salon or clinic</option>
             <option>Other</option>
           </select>
-        </label>
-        <label>Phone or email<input name="contact" autocomplete="email" required></label>
-        <label class="wide">What do you need?<textarea name="message" rows="4" placeholder="For example: a menu page, Google Maps location and a call button"></textarea></label>
+        </div>
+        <div class="field">
+          <label for="f-contact">Phone or email</label>
+          <input id="f-contact" name="contact" required maxlength="100" inputmode="email" autocomplete="email" aria-describedby="f-contact-hint f-contact-err">
+          <p class="field-hint" id="f-contact-hint">A 10-digit mobile number or an email address</p>
+          <p class="field-error" id="f-contact-err" aria-live="polite"></p>
+        </div>
+        <div class="field wide">
+          <label for="f-message">What do you need? <span class="optional">(optional)</span></label>
+          <textarea id="f-message" name="message" rows="4" maxlength="1000" aria-describedby="f-message-count f-message-err" placeholder="For example: a menu page, Google Maps location and a call button"></textarea>
+          <p class="field-hint field-count" id="f-message-count">0 / 1000</p>
+          <p class="field-error" id="f-message-err" aria-live="polite"></p>
+        </div>
         <button class="btn wide" type="submit">Send my request</button>
+        <p class="form-error wide" data-form-error role="alert" hidden></p>
       </form>
     </section>
   </main>
