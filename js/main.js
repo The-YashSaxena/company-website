@@ -5,7 +5,8 @@
 
   if (site.name) {
     all('[data-company]').forEach((el) => { el.textContent = site.name; });
-    document.title = document.title.replace(/^[^|]+/, site.name + ' ');
+    // Page titles are written with the working name; swap in the real one.
+    document.title = document.title.split('Yash Web Studio').join(site.name);
   }
   if (site.area) all('[data-area]').forEach((el) => { el.textContent = site.area; });
   all('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
