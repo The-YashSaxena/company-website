@@ -40,6 +40,17 @@
   const direct = document.querySelector('[data-direct]');
   if (anyDirect && direct) direct.hidden = false;
 
+  // The local test server can't receive forms (Netlify handles them once
+  // the site is live), so on this computer just show the thank-you page.
+  const form = document.querySelector('form[name="enquiry"]');
+  const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+  if (form && isLocal) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      location.href = 'thanks.html?preview=1';
+    });
+  }
+
   // Light/dark toggle. Dark is the default; the choice is remembered.
   const root = document.documentElement;
   const toggle = document.querySelector('[data-theme-toggle]');

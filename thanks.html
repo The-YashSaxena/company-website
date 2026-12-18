@@ -19,7 +19,11 @@
     <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">N</span><span data-company>Nukkad Digital</span></a>
     <h1 style="margin-top: 2.5rem">Request sent.</h1>
     <p>Thanks for telling me about your business. I'll reply within a day with a few questions and an idea for your sample design.</p>
+    <p class="preview-note" data-preview-note hidden>Preview on this computer: nothing was sent. Forms only send once the site is live on Netlify.</p>
     <a class="btn" href="/">Back to the homepage</a>
+    <script>
+      if (new URLSearchParams(location.search).has('preview')) document.querySelector('[data-preview-note]').hidden = false;
+    </script>
   </main>
 </body>
 </html>
