@@ -54,7 +54,9 @@ p { margin: 0 0 .8em; }
   border-bottom: 1px solid var(--line); backdrop-filter: blur(10px);
 }
 .logo { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; }
-.logo-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-weight: 800; }
+.logo-mark { width: 34px; height: 34px; flex: none; color: var(--text); }
+.logo-mark path { fill: none; stroke-width: 7; stroke-linecap: round; }
+.logo-mark circle { fill: var(--teal); }
 .top nav { display: flex; align-items: center; gap: clamp(.5rem, 2vw, 1.5rem); }
 .top nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: .98rem; }
 .top nav a:hover { color: var(--accent); }
